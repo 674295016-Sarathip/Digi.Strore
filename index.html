@@ -1,0 +1,731 @@
+<!DOCTYPE html>
+<html lang="th" class="scroll-smooth dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DigiStore - ศูนย์รวมสินค้าดิจิทัลและคลังความรู้</title>
+    <!-- Importing Google Fonts & FontAwesome -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700;800;900&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Prompt', 'sans-serif'],
+                        mono: ['Share Tech Mono', 'monospace'],
+                    },
+                    colors: {
+                        primary: '#6366f1', // Indigo 500
+                        secondary: '#ec4899', // Pink 500
+                        cyber: '#06b6d4', // Cyan 500
+                    }
+                }
+            }
+        }
+    </script>
+    
+    <style>
+        body {
+            font-family: 'Prompt', sans-serif;
+            background-color: #020617; /* Slate 950 - Dark Background */
+            color: #f8fafc;
+        }
+        /* Custom scrollbar */
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #0f172a; }
+        ::-webkit-scrollbar-thumb { background: #334155; border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: #475569; }
+
+        /* CSS properties for smooth glowing animations */
+        @property --pos-x { syntax: '<percentage>'; initial-value: 11.14%; inherits: false; }
+        @property --pos-y { syntax: '<percentage>'; initial-value: 140%; inherits: false; }
+        @property --spread-x { syntax: '<percentage>'; initial-value: 150%; inherits: false; }
+        @property --spread-y { syntax: '<percentage>'; initial-value: 180.06%; inherits: false; }
+        @property --color-1 { syntax: '<color>'; initial-value: #000; inherits: false; }
+        @property --color-2 { syntax: '<color>'; initial-value: #08012c; inherits: false; }
+        @property --color-3 { syntax: '<color>'; initial-value: #4e1e40; inherits: false; }
+        @property --color-4 { syntax: '<color>'; initial-value: #70464e; inherits: false; }
+        @property --color-5 { syntax: '<color>'; initial-value: #88394c; inherits: false; }
+        @property --border-angle { syntax: '<angle>'; initial-value: 20deg; inherits: true; }
+        @property --border-color-1 { syntax: '<color>'; initial-value: hsla(340, 75%, 60%, 0.2); inherits: true; }
+        @property --border-color-2 { syntax: '<color>'; initial-value: hsla(340, 75%, 40%, 0.75); inherits: true; }
+        @property --stop-1 { syntax: '<percentage>'; initial-value: 37.35%; inherits: false; }
+        @property --stop-2 { syntax: '<percentage>'; initial-value: 61.36%; inherits: false; }
+        @property --stop-3 { syntax: '<percentage>'; initial-value: 78.42%; inherits: false; }
+        @property --stop-4 { syntax: '<percentage>'; initial-value: 89.52%; inherits: false; }
+        @property --stop-5 { syntax: '<percentage>'; initial-value: 100%; inherits: false; }
+
+        /* --- GRADIENT / CYBERPUNK BUTTON STYLES --- */
+        .gradient-button {
+            position: relative;
+            appearance: none;
+            cursor: pointer;
+            background: radial-gradient(
+                var(--spread-x) var(--spread-y) at var(--pos-x) var(--pos-y),
+                var(--color-1) var(--stop-1),
+                var(--color-2) var(--stop-2),
+                var(--color-3) var(--stop-3),
+                var(--color-4) var(--stop-4),
+                var(--color-5) var(--stop-5)
+            );
+            transition:
+                --pos-x 0.5s, --pos-y 0.5s, --spread-x 0.5s, --spread-y 0.5s,
+                --color-1 0.5s, --color-2 0.5s, --color-3 0.5s, --color-4 0.5s, --color-5 0.5s,
+                --border-angle 0.5s, --border-color-1 0.5s, --border-color-2 0.5s,
+                --stop-1 0.5s, --stop-2 0.5s, --stop-3 0.5s, --stop-4 0.5s, --stop-5 0.5s;
+            border-radius: 11px;
+            text-shadow: 0 0 5px rgba(255,255,255,0.3);
+        }
+
+        .gradient-button::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            border-radius: inherit;
+            padding: 1px;
+            background: linear-gradient(
+                var(--border-angle),
+                var(--border-color-1),
+                var(--border-color-2)
+            );
+            mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+            mask-composite: exclude;
+            pointer-events: none;
+        }
+
+        .gradient-button:hover {
+            --pos-x: 0%;
+            --pos-y: 91.51%;
+            --spread-x: 120.24%;
+            --spread-y: 103.18%;
+            --color-1: #c96287;
+            --color-2: #c66c64;
+            --color-3: #cc7d23;
+            --color-4: #37140a;
+            --color-5: #000;
+            --border-angle: 190deg;
+            --border-color-1: hsla(340, 78%, 90%, 0.1);
+            --border-color-2: hsla(340, 75%, 90%, 0.6);
+            --stop-1: 0%;
+            --stop-2: 8.8%;
+            --stop-3: 21.44%;
+            --stop-4: 71.34%;
+            --stop-5: 85.76%;
+            box-shadow: 0 0 20px rgba(236, 72, 153, 0.3);
+        }
+
+        .gradient-button-variant {
+            --color-1: #000022;
+            --color-2: #1f3f6d;
+            --color-3: #469396;
+            --color-4: #f1ffa5;
+            --border-angle: 200deg;
+            --border-color-1: hsla(320, 75%, 90%, 0.6);
+            --border-color-2: hsla(320, 50%, 90%, 0.15);
+        }
+
+        .gradient-button-variant:hover {
+            --pos-x: 0%;
+            --pos-y: 95.51%;
+            --spread-x: 110.24%;
+            --spread-y: 110.2%;
+            --color-1: #000020;
+            --color-2: #f1ffa5;
+            --color-3: #469396;
+            --color-4: #1f3f6d;
+            --color-5: #000;
+            --stop-1: 0%;
+            --stop-2: 10%;
+            --stop-3: 35.44%;
+            --stop-4: 71.34%;
+            --stop-5: 90.76%;
+            --border-angle: 210deg;
+            --border-color-1: hsla(320, 75%, 90%, 0.2);
+            --border-color-2: hsla(320, 50%, 90%, 0.75);
+            box-shadow: 0 0 20px rgba(70, 147, 150, 0.3);
+        }
+
+        .cyber-grid {
+            background-size: 4rem 4rem;
+            background-image: 
+                linear-gradient(to right, rgba(99, 102, 241, 0.05) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(99, 102, 241, 0.05) 1px, transparent 1px);
+        }
+    </style>
+</head>
+<body class="antialiased flex flex-col min-h-screen">
+
+    <!-- Navbar -->
+    <nav class="bg-slate-900/90 backdrop-blur-md border-b border-slate-800 sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between h-20">
+                <!-- Logo -->
+                <div class="flex items-center">
+                    <a href="#" class="flex-shrink-0 flex items-center gap-3">
+                        <div class="w-11 h-11 bg-gradient-to-tr from-indigo-500 to-pink-500 rounded-xl flex items-center justify-center text-white font-bold text-2xl shadow-lg shadow-indigo-500/20">
+                            <i class="fa-solid fa-cube"></i>
+                        </div>
+                        <span class="font-bold text-2xl text-white tracking-wider">Digi<span class="text-indigo-400">Store</span></span>
+                    </a>
+                </div>
+
+                <!-- Desktop Menu -->
+                <div class="hidden lg:flex items-center space-x-6">
+                    <a href="#home" class="text-slate-300 hover:text-white font-medium transition duration-150 ease-in-out">หน้าแรก</a>
+                    <a href="#developer" class="text-slate-300 hover:text-white font-medium transition duration-150 ease-in-out flex items-center gap-1">
+                        <i class="fa-solid fa-user-gear text-sm"></i> ผู้จัดทำ
+                    </a>
+                    <a href="#knowledge" class="text-indigo-400 hover:text-indigo-300 font-semibold transition duration-150 ease-in-out flex items-center gap-1.5">
+                        <i class="fa-solid fa-lightbulb text-sm"></i> ความรู้สินค้าดิจิทัล
+                    </a>
+                    <a href="#products" class="text-slate-300 hover:text-white font-medium transition duration-150 ease-in-out">สินค้าทั้งหมด</a>
+                    <a href="#how-to-buy" class="text-slate-300 hover:text-white font-medium transition duration-150 ease-in-out">วิธีการสั่งซื้อ</a>
+                    <a href="#contact" class="text-slate-300 hover:text-white font-medium transition duration-150 ease-in-out">ติดต่อเรา</a>
+                </div>
+
+                <!-- Cart Button -->
+                <div class="hidden lg:flex items-center">
+                    <button class="relative p-2.5 text-slate-300 hover:text-white transition duration-150 ease-in-out group bg-slate-800/50 hover:bg-slate-800 rounded-xl border border-slate-700/50">
+                        <i class="fa-solid fa-cart-shopping text-xl text-indigo-400"></i>
+                        <span class="absolute top-0 right-0 inline-flex items-center justify-center px-2 py-1 text-xs font-bold leading-none text-white transform translate-x-1/4 -translate-y-1/4 bg-pink-500 rounded-full shadow-sm group-hover:scale-110 transition-transform" id="cart-badge">0</span>
+                    </button>
+                </div>
+
+                <!-- Mobile menu button -->
+                <div class="flex items-center lg:hidden">
+                    <button id="mobile-menu-btn" class="inline-flex items-center justify-center p-2 rounded-md text-slate-400 hover:text-white hover:bg-slate-800 focus:outline-none">
+                        <i class="fa-solid fa-bars text-2xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="hidden lg:hidden bg-slate-950 border-t border-slate-800">
+            <div class="px-2 pt-2 pb-3 space-y-1 sm:px-3">
+                <a href="#home" class="block px-3 py-2 rounded-md text-base font-medium text-slate-300 hover:text-white hover:bg-slate-800">หน้าแรก</a>
+                <a href="#developer" class="block px-3 py-2 rounded-md text-base font-medium text-slate-300 hover:text-white hover:bg-slate-800"><i class="fa-solid fa-user-gear mr-2"></i>ผู้จัดทำ</a>
+                <a href="#knowledge" class="block px-3 py-2 rounded-md text-base font-medium text-indigo-400 hover:bg-slate-800"><i class="fa-solid fa-lightbulb mr-2"></i>ความรู้สินค้าดิจิทัล</a>
+                <a href="#products" class="block px-3 py-2 rounded-md text-base font-medium text-slate-300 hover:text-white hover:bg-slate-800">สินค้าทั้งหมด</a>
+                <a href="#how-to-buy" class="block px-3 py-2 rounded-md text-base font-medium text-slate-300 hover:text-white hover:bg-slate-800">วิธีการสั่งซื้อ</a>
+                <a href="#contact" class="block px-3 py-2 rounded-md text-base font-medium text-slate-300 hover:text-white hover:bg-slate-800">ติดต่อเรา</a>
+                <a href="#" class="block px-3 py-2 rounded-md text-base font-medium text-pink-400 hover:bg-slate-800 flex items-center gap-2">
+                    <i class="fa-solid fa-cart-shopping"></i> ตะกร้าสินค้า (0)
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <main class="flex-grow">
+        <!-- Hero Section -->
+        <section id="home" class="relative bg-slate-950 overflow-hidden min-h-[85vh] flex items-center">
+            <!-- Digital Grid Background -->
+            <div class="absolute inset-0 cyber-grid opacity-30 pointer-events-none"></div>
+            
+            <!-- Glowing Ambient Circles -->
+            <div class="absolute top-1/4 left-1/4 w-96 h-96 bg-indigo-500/15 rounded-full blur-[120px] pointer-events-none"></div>
+            <div class="absolute bottom-1/4 right-1/4 w-96 h-96 bg-pink-500/15 rounded-full blur-[120px] pointer-events-none"></div>
+
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 w-full py-12">
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+                    <div class="text-center lg:text-left">
+                        <h1 class="text-4xl sm:text-5xl md:text-6xl font-extrabold text-white leading-tight">
+                            <span class="block drop-shadow-md">ยกระดับงานของคุณด้วย</span>
+                            <span class="block mt-2 text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 via-indigo-400 to-pink-500 drop-shadow-[0_0_15px_rgba(168,85,247,0.4)] font-black">สินค้าดิจิทัลพรีเมียม</span>
+                        </h1>
+                        <p class="mt-6 text-base text-slate-400 sm:text-lg max-w-xl mx-auto lg:mx-0 font-light leading-relaxed border-l-4 border-indigo-500 pl-4 bg-gradient-to-r from-indigo-500/5 to-transparent py-3">
+                            แหล่งรวมเทมเพลตเว็บไซต์, อีบุ๊ก, กราฟิกดีไซน์, และเครื่องมือออนไลน์ ที่พร้อมใช้งานและช่วยให้คุณประหยัดเวลาในการทำงานได้อย่างมหาศาล ดาวน์โหลดปุ๊บ ใช้งานได้ปั๊บ
+                        </p>
+                        <div class="mt-8 flex flex-col sm:flex-row justify-center lg:justify-start gap-4">
+                            <!-- Premium Gradient Buttons in Action -->
+                            <a href="#products" class="gradient-button px-8 py-4 text-base font-bold text-white text-center shadow-lg group">
+                                <i class="fa-solid fa-bolt text-yellow-300 mr-2 group-hover:scale-125 transition-transform"></i> เลือกชมสินค้า
+                            </a>
+                            <a href="#knowledge" class="gradient-button gradient-button-variant px-8 py-4 text-base font-bold text-white text-center shadow-lg group">
+                                <i class="fa-solid fa-book-open text-pink-300 mr-2 group-hover:animate-bounce"></i> เรียนรู้สินค้าดิจิทัล
+                            </a>
+                        </div>
+                    </div>
+                    
+                    <div class="flex items-center justify-center p-4">
+                        <div class="relative w-full max-w-md aspect-square rounded-3xl bg-gradient-to-tr from-slate-900 to-slate-850 flex items-center justify-center overflow-hidden shadow-2xl border border-indigo-500/30 group">
+                            <!-- Digital Scanline effects -->
+                            <div class="absolute inset-0 bg-gradient-to-b from-indigo-500/5 via-transparent to-pink-500/5 pointer-events-none"></div>
+                            
+                            <div class="absolute top-8 right-8 bg-slate-900/90 border border-slate-700/50 p-4 rounded-2xl shadow-xl flex items-center gap-3">
+                                <i class="fa-solid fa-file-pdf text-rose-500 text-3xl"></i>
+                                <div>
+                                    <span class="font-bold text-sm block text-white">E-book</span>
+                                    <span class="text-[10px] text-slate-400">PDF Guide</span>
+                                </div>
+                            </div>
+                            
+                            <div class="absolute bottom-12 left-8 bg-slate-900/90 border border-slate-700/50 p-4 rounded-2xl shadow-xl flex items-center gap-3">
+                                <i class="fa-brands fa-figma text-purple-400 text-3xl"></i>
+                                <div>
+                                    <span class="font-bold text-sm block text-white">UI Kit</span>
+                                    <span class="text-[10px] text-slate-400">Figma Files</span>
+                                </div>
+                            </div>
+
+                            <div class="text-center p-8">
+                                <i class="fa-solid fa-cloud-arrow-down text-7xl text-indigo-400 mb-4"></i>
+                                <h3 class="text-xl font-bold text-white">Instant Download</h3>
+                                <p class="text-xs text-slate-400 mt-2">ดาวน์โหลดไฟล์ได้ทันทีหลังชำระเงิน</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Developer (ผู้จัดทำ) Section -->
+        <section id="developer" class="py-20 bg-slate-900/50 border-b border-t border-slate-800 relative overflow-hidden">
+            <!-- Neon background effects -->
+            <div class="absolute top-1/4 left-10 w-80 h-80 bg-indigo-500/10 rounded-full blur-[100px] pointer-events-none"></div>
+            <div class="absolute bottom-1/4 right-10 w-80 h-80 bg-pink-500/10 rounded-full blur-[100px] pointer-events-none"></div>
+
+            <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+                <div class="text-center mb-16">
+                    <h2 class="text-base text-indigo-400 font-bold tracking-widest uppercase">The Developer</h2>
+                    <p class="mt-2 text-3xl font-extrabold tracking-tight text-white sm:text-4xl">
+                        ผู้จัดทำเว็บไซต์
+                    </p>
+                    <div class="w-20 h-1 bg-gradient-to-r from-indigo-500 to-pink-500 mx-auto mt-4 rounded-full"></div>
+                </div>
+
+                <!-- Cyberpunk style Developer card without the camera/upload UI -->
+                <div class="bg-slate-950/80 backdrop-blur-md rounded-3xl border border-slate-800 p-8 sm:p-10 shadow-2xl relative overflow-hidden max-w-3xl mx-auto hover:border-indigo-500/45 transition-all duration-500">
+                    <!-- Tech corner accents -->
+                    <div class="absolute top-0 left-0 w-4 h-4 border-t-2 border-l-2 border-indigo-500"></div>
+                    <div class="absolute top-0 right-0 w-4 h-4 border-t-2 border-r-2 border-indigo-500"></div>
+                    <div class="absolute bottom-0 left-0 w-4 h-4 border-b-2 border-l-2 border-pink-500"></div>
+                    <div class="absolute bottom-0 right-0 w-4 h-4 border-b-2 border-r-2 border-pink-500"></div>
+
+                    <div class="flex flex-col md:flex-row gap-10 items-center">
+                        <!-- Profile Image Container (Static Image Only from Google Drive) -->
+                        <div class="relative flex-shrink-0">
+                            <div class="w-48 h-48 rounded-2xl overflow-hidden border-2 border-indigo-500/50 shadow-lg shadow-indigo-500/15 relative bg-slate-900 flex items-center justify-center">
+                                <!-- Developer image loading directly from shared Google Drive file -->
+                                <img id="developer-avatar" 
+                                     src="https://lh3.googleusercontent.com/d/18H7G_04Nr_a8jRrI9du1ny8_wbtix8DB" 
+                                     alt="นางสาวศราทิพย์ หมายถมกลาง" 
+                                     onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1534528741775-53994a69daeb?q=80&w=400&auto=format&fit=crop';"
+                                     class="w-full h-full object-cover">
+                                <div class="absolute inset-0 bg-gradient-to-t from-slate-950/70 to-transparent"></div>
+                                <div class="absolute inset-0 bg-indigo-500/10 opacity-0 hover:opacity-100 transition-opacity"></div>
+                            </div>
+                        </div>
+
+                        <!-- Developer Info Details -->
+                        <div class="flex-grow space-y-4 text-center md:text-left w-full">
+                            <div>
+                                <span class="inline-flex items-center px-3 py-1 rounded-lg text-[10px] font-bold bg-indigo-500/15 text-indigo-300 border border-indigo-500/30 tracking-wider uppercase mb-2">
+                                    <i class="fa-solid fa-shield-halved mr-1"></i> Web App Developer
+                                </span>
+                                <h3 class="text-2xl sm:text-3xl font-bold text-white tracking-wide">นางสาวศราทิพย์ หมายถมกลาง</h3>
+                                <p class="text-slate-400 font-mono mt-1 text-sm tracking-wider">STUDENT ID: <span class="text-indigo-400 font-bold" id="dev-student-id">674295016</span></p>
+                            </div>
+
+                            <!-- Academic Grid Info -->
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2 text-sm">
+                                <div class="bg-slate-900/50 p-3.5 rounded-xl border border-slate-800/80">
+                                    <span class="text-slate-500 block text-xs">สาขาวิชา</span>
+                                    <span class="text-slate-200 font-medium">เทคโนโลยีสารสนเทศและนวัตกรรมดิจิทัล</span>
+                                </div>
+                                <div class="bg-slate-900/50 p-3.5 rounded-xl border border-slate-800/80">
+                                    <span class="text-slate-500 block text-xs">คณะ</span>
+                                    <span class="text-slate-200 font-medium">วิทยาศาสตร์และเทคโนโลยี</span>
+                                </div>
+                                <div class="bg-slate-900/50 p-3.5 rounded-xl border border-slate-800/80 sm:col-span-2">
+                                    <span class="text-slate-500 block text-xs">มหาวิทยาลัย</span>
+                                    <span class="text-slate-200 font-medium">มหาวิทยาลัยราชภัฏสงขลา</span>
+                                </div>
+                            </div>
+
+                            <!-- Course Metadata -->
+                            <div class="border-t border-slate-800/80 pt-4 mt-2 grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs text-slate-400">
+                                <div>
+                                    <span class="text-slate-500 block">รายวิชา:</span>
+                                    <span class="text-indigo-300 font-medium">Web Application</span>
+                                </div>
+                                <div>
+                                    <span class="text-slate-500 block">อาจารย์ผู้สอน:</span>
+                                    <span class="text-indigo-300 font-medium">อ.เสรี ชะนะ</span>
+                                </div>
+                                <div>
+                                    <span class="text-slate-500 block">ภาคเรียนที่:</span>
+                                    <span class="text-indigo-300 font-medium">1 / 2569</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Digital Product Knowledge Hub Section -->
+        <section id="knowledge" class="py-20 bg-slate-900/40 border-b border-slate-800 relative">
+                    <div class="bg-slate-900/80 rounded-2xl p-6 text-center hover:bg-slate-850 hover:border-indigo-500/30 transition-all duration-300 cursor-pointer group border border-slate-800">
+                        <div class="w-14 h-14 mx-auto bg-pink-500/10 text-pink-400 rounded-2xl flex items-center justify-center text-2xl mb-4 group-hover:scale-110 group-hover:bg-pink-500/20 transition-all">
+                            <i class="fa-solid fa-book-open"></i>
+                        </div>
+                        <h3 class="font-bold text-white text-base">อีบุ๊ก (E-Books)</h3>
+                        <p class="text-xs text-slate-400 mt-1">คู่มือ, How-to</p>
+                    </div>
+                    <div class="bg-slate-900/80 rounded-2xl p-6 text-center hover:bg-slate-850 hover:border-indigo-500/30 transition-all duration-300 cursor-pointer group border border-slate-800">
+                        <div class="w-14 h-14 mx-auto bg-cyan-500/10 text-cyan-400 rounded-2xl flex items-center justify-center text-2xl mb-4 group-hover:scale-110 group-hover:bg-cyan-500/20 transition-all">
+                            <i class="fa-solid fa-bezier-curve"></i>
+                        </div>
+                        <h3 class="font-bold text-white text-base">กราฟิกดีไซน์</h3>
+                        <p class="text-xs text-slate-400 mt-1">UI Kits, Icons, Fonts</p>
+                    </div>
+                    <div class="bg-slate-900/80 rounded-2xl p-6 text-center hover:bg-slate-850 hover:border-indigo-500/30 transition-all duration-300 cursor-pointer group border border-slate-800">
+                        <div class="w-14 h-14 mx-auto bg-purple-500/10 text-purple-400 rounded-2xl flex items-center justify-center text-2xl mb-4 group-hover:scale-110 group-hover:bg-purple-500/20 transition-all">
+                            <i class="fa-solid fa-sliders"></i>
+                        </div>
+                        <h3 class="font-bold text-white text-base">พรีเซ็ต & ปลั๊กอิน</h3>
+                        <p class="text-xs text-slate-400 mt-1">Lightroom, PR, AE</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Products Section -->
+        <section id="products" class="py-20 bg-slate-950 relative">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center mb-16">
+                    <h2 class="text-base text-indigo-400 font-bold tracking-widest uppercase">Digital Store</h2>
+                    <p class="mt-2 text-3xl font-extrabold tracking-tight text-white sm:text-4xl">
+                        สินค้ายอดนิยมของเรา
+                    </p>
+                    <p class="mt-4 max-w-2xl text-base text-slate-400 mx-auto">
+                        เลือกซื้อสินค้าดิจิทัลที่คัดสรรมาเพื่อช่วยให้งานของคุณง่ายและรวดเร็วขึ้น
+                    </p>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
+                    <!-- Product 1 -->
+                    <div class="bg-slate-900 rounded-2xl border border-slate-800 overflow-hidden hover:border-indigo-500/50 hover:shadow-2xl hover:shadow-indigo-500/5 transition-all duration-300 flex flex-col group">
+                        <div class="relative w-full h-52 bg-slate-950 overflow-hidden">
+                            <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?q=80&w=800&auto=format&fit=crop" alt="Admin Template" class="w-full h-full object-cover opacity-75 group-hover:scale-105 group-hover:opacity-100 transition-all duration-500">
+                            <div class="absolute top-3 right-3 bg-slate-900/90 backdrop-blur-md px-3 py-1 rounded-full text-xs font-bold text-indigo-300 border border-slate-700/80">
+                                เทมเพลตเว็บไซต์
+                            </div>
+                        </div>
+                        <div class="p-6 flex flex-col flex-grow">
+                            <h3 class="text-lg font-bold text-white mb-2 group-hover:text-indigo-400 transition-colors">Modern Admin Dashboard UI Kit</h3>
+                            <p class="text-slate-400 text-sm mb-6 line-clamp-2">เทมเพลตแอดมินแดชบอร์ดสร้างด้วย React และ Tailwind CSS พร้อมใช้งานทันที โค้ดสะอาด แก้ไขง่าย</p>
+                            <div class="mt-auto flex items-center justify-between">
+                                <span class="text-2xl font-bold text-white">฿890</span>
+                                <button onclick="addToCart('Modern Admin Dashboard UI Kit', 890)" class="gradient-button gradient-button-variant px-4 py-2 text-xs font-bold text-white">
+                                    <i class="fa-solid fa-cart-plus mr-1"></i> เพิ่มลงตะกร้า
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Product 2 -->
+                    <div class="bg-slate-900 rounded-2xl border border-slate-800 overflow-hidden hover:border-indigo-500/50 hover:shadow-2xl hover:shadow-indigo-500/5 transition-all duration-300 flex flex-col group">
+                        <div class="relative w-full h-52 bg-slate-950 overflow-hidden">
+                            <img src="https://images.unsplash.com/photo-1555066931-4365d14bab8c?q=80&w=800&auto=format&fit=crop" alt="E-Book React" class="w-full h-full object-cover opacity-75 group-hover:scale-105 group-hover:opacity-100 transition-all duration-500">
+                            <div class="absolute top-3 right-3 bg-slate-900/90 backdrop-blur-md px-3 py-1 rounded-full text-xs font-bold text-pink-300 border border-slate-700/80">
+                                อีบุ๊ก
+                            </div>
+                        </div>
+                        <div class="p-6 flex flex-col flex-grow">
+                            <h3 class="text-lg font-bold text-white mb-2 group-hover:text-pink-400 transition-colors">E-Book: React.js ตั้งแต่ 0 ถึง Pro</h3>
+                            <p class="text-slate-400 text-sm mb-6 line-clamp-2">หนังสือสอนเขียน React.js ฉบับภาษาไทย อธิบายละเอียดตั้งแต่วางโครงสร้างโปรเจกต์จนถึงการ Deploy จริงกว่า 300 หน้า</p>
+                            <div class="mt-auto flex items-center justify-between">
+                                <span class="text-2xl font-bold text-white">฿350</span>
+                                <button onclick="addToCart('E-Book: React.js ตั้งแต่ 0 ถึง Pro', 350)" class="gradient-button gradient-button-variant px-4 py-2 text-xs font-bold text-white">
+                                    <i class="fa-solid fa-cart-plus mr-1"></i> เพิ่มลงตะกร้า
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Product 3 -->
+                    <div class="bg-slate-900 rounded-2xl border border-slate-800 overflow-hidden hover:border-indigo-500/50 hover:shadow-2xl hover:shadow-indigo-500/5 transition-all duration-300 flex flex-col group">
+                        <div class="relative w-full h-52 bg-slate-950 overflow-hidden">
+                            <img src="https://images.unsplash.com/photo-1611162617474-5b21e879e113?q=80&w=800&auto=format&fit=crop" alt="Social Media Pack" class="w-full h-full object-cover opacity-75 group-hover:scale-105 group-hover:opacity-100 transition-all duration-500">
+                            <div class="absolute top-3 right-3 bg-slate-900/90 backdrop-blur-md px-3 py-1 rounded-full text-xs font-bold text-cyan-300 border border-slate-700/80">
+                                กราฟิก
+                            </div>
+                        </div>
+                        <div class="p-6 flex flex-col flex-grow">
+                            <h3 class="text-lg font-bold text-white mb-2 group-hover:text-cyan-400 transition-colors">Social Media Post Templates Vol.1</h3>
+                            <p class="text-slate-400 text-sm mb-6 line-clamp-2">ไฟล์ Figma และ PSD สำหรับทำโพสต์ลง Social Media กว่า 50 รูปแบบ เหมาะสำหรับร้านค้าออนไลน์ ธุรกิจ SME</p>
+                            <div class="mt-auto flex items-center justify-between">
+                                <span class="text-2xl font-bold text-white">฿490</span>
+                                <button onclick="addToCart('Social Media Post Templates Vol.1', 490)" class="gradient-button gradient-button-variant px-4 py-2 text-xs font-bold text-white">
+                                    <i class="fa-solid fa-cart-plus mr-1"></i> เพิ่มลงตะกร้า
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Developer (ผู้จัดทำ) Section -->
+        <section id="developer" class="py-20 bg-slate-900/50 border-t border-slate-800 relative overflow-hidden">
+            <!-- Neon background effects -->
+            <div class="absolute top-1/4 left-10 w-80 h-80 bg-indigo-500/10 rounded-full blur-[100px] pointer-events-none"></div>
+            <div class="absolute bottom-1/4 right-10 w-80 h-80 bg-pink-500/10 rounded-full blur-[100px] pointer-events-none"></div>
+
+            <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+                <div class="text-center mb-16">
+                    <h2 class="text-base text-indigo-400 font-bold tracking-widest uppercase">The Developer</h2>
+                    <p class="mt-2 text-3xl font-extrabold tracking-tight text-white sm:text-4xl">
+                        ผู้จัดทำเว็บไซต์
+                    </p>
+                    <div class="w-20 h-1 bg-gradient-to-r from-indigo-500 to-pink-500 mx-auto mt-4 rounded-full"></div>
+                </div>
+
+                <!-- Cyberpunk style Developer card without the camera/upload UI -->
+                <div class="bg-slate-950/80 backdrop-blur-md rounded-3xl border border-slate-800 p-8 sm:p-10 shadow-2xl relative overflow-hidden max-w-3xl mx-auto hover:border-indigo-500/45 transition-all duration-500">
+                    <!-- Tech corner accents -->
+                    <div class="absolute top-0 left-0 w-4 h-4 border-t-2 border-l-2 border-indigo-500"></div>
+                    <div class="absolute top-0 right-0 w-4 h-4 border-t-2 border-r-2 border-indigo-500"></div>
+                    <div class="absolute bottom-0 left-0 w-4 h-4 border-b-2 border-l-2 border-pink-500"></div>
+                    <div class="absolute bottom-0 right-0 w-4 h-4 border-b-2 border-r-2 border-pink-500"></div>
+
+                    <div class="flex flex-col md:flex-row gap-10 items-center">
+                        <!-- Profile Image Container (Static Image Only from Google Drive) -->
+                        <div class="relative flex-shrink-0">
+                            <div class="w-48 h-48 rounded-2xl overflow-hidden border-2 border-indigo-500/50 shadow-lg shadow-indigo-500/15 relative bg-slate-900 flex items-center justify-center">
+                                <!-- Developer image loading directly from shared Google Drive file -->
+                                <img id="developer-avatar" 
+                                     src="https://lh3.googleusercontent.com/d/18H7G_04Nr_a8jRrI9du1ny8_wbtix8DB" 
+                                     alt="นางสาวศราทิพย์ หมายถมกลาง" 
+                                     onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1534528741775-53994a69daeb?q=80&w=400&auto=format&fit=crop';"
+                                     class="w-full h-full object-cover">
+                                <div class="absolute inset-0 bg-gradient-to-t from-slate-950/70 to-transparent"></div>
+                                <div class="absolute inset-0 bg-indigo-500/10 opacity-0 hover:opacity-100 transition-opacity"></div>
+                            </div>
+                        </div>
+
+                        <!-- Developer Info Details -->
+                        <div class="flex-grow space-y-4 text-center md:text-left w-full">
+                            <div>
+                                <span class="inline-flex items-center px-3 py-1 rounded-lg text-[10px] font-bold bg-indigo-500/15 text-indigo-300 border border-indigo-500/30 tracking-wider uppercase mb-2">
+                                    <i class="fa-solid fa-shield-halved mr-1"></i> Web App Developer
+                                </span>
+                                <h3 class="text-2xl sm:text-3xl font-bold text-white tracking-wide">นางสาวศราทิพย์ หมายถมกลาง</h3>
+                                <p class="text-slate-400 font-mono mt-1 text-sm tracking-wider">STUDENT ID: <span class="text-indigo-400 font-bold" id="dev-student-id">674295016</span></p>
+                            </div>
+
+                            <!-- Academic Grid Info -->
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2 text-sm">
+                                <div class="bg-slate-900/50 p-3.5 rounded-xl border border-slate-800/80">
+                                    <span class="text-slate-500 block text-xs">สาขาวิชา</span>
+                                    <span class="text-slate-200 font-medium">เทคโนโลยีสารสนเทศและนวัตกรรมดิจิทัล</span>
+                                </div>
+                                <div class="bg-slate-900/50 p-3.5 rounded-xl border border-slate-800/80">
+                                    <span class="text-slate-500 block text-xs">คณะ</span>
+                                    <span class="text-slate-200 font-medium">วิทยาศาสตร์และเทคโนโลยี</span>
+                                </div>
+                                <div class="bg-slate-900/50 p-3.5 rounded-xl border border-slate-800/80 sm:col-span-2">
+                                    <span class="text-slate-500 block text-xs">มหาวิทยาลัย</span>
+                                    <span class="text-slate-200 font-medium">มหาวิทยาลัยราชภัฏสงขลา</span>
+                                </div>
+                            </div>
+
+                            <!-- Course Metadata -->
+                            <div class="border-t border-slate-800/80 pt-4 mt-2 grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs text-slate-400">
+                                <div>
+                                    <span class="text-slate-500 block">รายวิชา:</span>
+                                    <span class="text-indigo-300 font-medium">Web Application</span>
+                                </div>
+                                <div>
+                                    <span class="text-slate-500 block">อาจารย์ผู้สอน:</span>
+                                    <span class="text-indigo-300 font-medium">อ.เสรี ชะนะ</span>
+                                </div>
+                                <div>
+                                    <span class="text-slate-500 block">ภาคเรียนที่:</span>
+                                    <span class="text-indigo-300 font-medium">1 / 2569</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- How it works -->
+        <section id="how-to-buy" class="py-16 bg-slate-950 border-t border-slate-800 overflow-hidden">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center mb-16">
+                    <h2 class="text-3xl font-extrabold text-white">วิธีการสั่งซื้อที่ง่ายและรวดเร็ว</h2>
+                    <p class="mt-4 text-base text-slate-400">รับไฟล์ดิจิทัลของคุณทันทีใน 3 ขั้นตอน</p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-10 relative">
+                    <div class="bg-slate-900 rounded-2xl p-8 text-center border border-slate-800 shadow-xl relative">
+                        <div class="w-14 h-14 mx-auto bg-indigo-600 text-white rounded-full flex items-center justify-center text-xl font-bold mb-6">1</div>
+                        <h3 class="text-lg font-bold text-white mb-2">เลือกสินค้า</h3>
+                        <p class="text-slate-400 text-sm leading-relaxed">เลือกสินค้าดิจิทัลที่คุณต้องการ จากนั้นกดปุ่ม "เพิ่มลงตะกร้า"</p>
+                    </div>
+                    
+                    <div class="bg-slate-900 rounded-2xl p-8 text-center border border-slate-800 shadow-xl relative">
+                        <div class="w-14 h-14 mx-auto bg-indigo-600 text-white rounded-full flex items-center justify-center text-xl font-bold mb-6">2</div>
+                        <h3 class="text-lg font-bold text-white mb-2">ชำระเงิน</h3>
+                        <p class="text-slate-400 text-sm leading-relaxed">ดำเนินการชำระเงินผ่านระบบอัตโนมัติที่ปลอดภัยด้วยรหัสสั่งซื้อที่ระบุ</p>
+                    </div>
+
+                    <div class="bg-slate-900 rounded-2xl p-8 text-center border border-slate-800 shadow-xl relative">
+                        <div class="w-14 h-14 mx-auto bg-indigo-600 text-white rounded-full flex items-center justify-center text-xl font-bold mb-6">3</div>
+                        <h3 class="text-lg font-bold text-white mb-2">ดาวน์โหลดทันที</h3>
+                        <p class="text-slate-400 text-sm leading-relaxed">ระบบจะสร้างลิงก์ดาวน์โหลดส่งให้คุณดาวน์โหลดทันทีเพื่อเริ่มใช้งาน</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- FAQ Section -->
+        <section id="faq" class="py-20 bg-slate-950 border-t border-slate-800">
+            <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center mb-12">
+                    <h2 class="text-3xl font-extrabold text-white">คำถามที่พบบ่อย (FAQ)</h2>
+                    <p class="mt-4 text-base text-slate-400">ข้อสงสัยเบื้องต้นเกี่ยวกับการซื้อสินค้าและการใช้งาน</p>
+                </div>
+
+                <div class="space-y-4">
+                    <details class="group bg-slate-900 border border-slate-850 rounded-2xl overflow-hidden [&_summary::-webkit-details-marker]:hidden">
+                        <summary class="flex justify-between items-center font-medium cursor-pointer list-none p-6 text-white hover:bg-slate-850 transition-colors">
+                            <span>ไฟล์ที่ดาวน์โหลดมา นำไปใช้เชิงพาณิชย์ได้หรือไม่?</span>
+                            <span class="transition group-open:rotate-180">
+                                <i class="fa-solid fa-chevron-down text-indigo-400"></i>
+                            </span>
+                        </summary>
+                        <div class="text-slate-400 px-6 pb-6 mt-2 leading-relaxed border-t border-slate-800/80 pt-4 text-sm">
+                            ได้ครับ สินค้าดิจิทัลส่วนใหญ่ของเรามาพร้อมสิทธิ์ใช้งานเชิงพาณิชย์ คุณสามารถนำไปสร้างผลงาน นำเสนอลูกค้า หรือพัฒนาธุรกิจของตนเองได้เลย
+                        </div>
+                    </details>
+
+                    <details class="group bg-slate-900 border border-slate-850 rounded-2xl overflow-hidden [&_summary::-webkit-details-marker]:hidden">
+                        <summary class="flex justify-between items-center font-medium cursor-pointer list-none p-6 text-white hover:bg-slate-850 transition-colors">
+                            <span>มีการจำกัดจำนวนครั้งในการดาวน์โหลดไฟล์ไหม?</span>
+                            <span class="transition group-open:rotate-180">
+                                <i class="fa-solid fa-chevron-down text-indigo-400"></i>
+                            </span>
+                        </summary>
+                        <div class="text-slate-400 px-6 pb-6 mt-2 leading-relaxed border-t border-slate-800/80 pt-4 text-sm">
+                            ไม่จำกัดครับ เมื่อซื้อแล้วสิทธิ์ดาวน์โหลดจะเป็นของคุณตลอดไป (Lifetime Access) คุณสามารถกลับเข้ามาดาวน์โหลดเมื่อใดก็ได้ตามต้องการ
+                        </div>
+                    </details>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer id="contact" class="bg-slate-950 text-slate-400 py-12 border-t border-slate-900 mt-auto">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+                <div class="col-span-1 md:col-span-1">
+                    <a href="#" class="flex items-center gap-2 mb-4">
+                        <div class="w-8 h-8 bg-indigo-600 rounded flex items-center justify-center text-white font-bold text-sm">
+                            <i class="fa-solid fa-cube"></i>
+                        </div>
+                        <span class="font-bold text-xl text-white tracking-tight">Digi<span class="text-indigo-400">Store</span></span>
+                    </a>
+                    <p class="text-sm text-slate-500">แพลตฟอร์มจำหน่ายสินค้าดิจิทัลคุณภาพสูง เพื่อการยกระดับผลงานทางดิจิทัลและเทคโนโลยี</p>
+                </div>
+                
+                <div>
+                    <h4 class="text-white font-semibold mb-4">ลิงก์รวดเร็ว</h4>
+                    <ul class="space-y-2 text-sm">
+                        <li><a href="#home" class="hover:text-indigo-400 transition-colors">หน้าแรก</a></li>
+                        <li><a href="#knowledge" class="hover:text-indigo-400 transition-colors">ความรู้สินค้าดิจิทัล</a></li>
+                        <li><a href="#products" class="hover:text-indigo-400 transition-colors">สินค้าทั้งหมด</a></li>
+                        <li><a href="#developer" class="hover:text-indigo-400 transition-colors">ผู้จัดทำ</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4 class="text-white font-semibold mb-4">ช่วยเหลือ</h4>
+                    <ul class="space-y-2 text-sm">
+                        <li><a href="#faq" class="hover:text-indigo-400 transition-colors">คำถามที่พบบ่อย (FAQ)</a></li>
+                        <li><a href="https://drive.google.com/drive/folders/1p1vhuvJau2WL-rRNc-4hvHPrjq5dPISa?usp=drive_link" target="_blank" class="hover:text-indigo-400 transition-colors">โฟลเดอร์ Google Drive</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4 class="text-white font-semibold mb-4">ข้อมูลผู้จัดทำ</h4>
+                    <p class="text-sm text-slate-400 leading-relaxed">
+                        นางสาวศราทิพย์ หมายถมกลาง<br>
+                        รหัสนักศึกษา: 674295016<br>
+                        มหาวิทยาลัยราชภัฏสงขลา
+                    </p>
+                </div>
+            </div>
+            <div class="border-t border-slate-900 mt-12 pt-8 text-sm text-center text-slate-600">
+                &copy; <span id="currentYear"></span> DigiStore. All rights reserved. Class Project: Web Application.
+            </div>
+        </div>
+    </footer>
+
+    <!-- Toast Notification Container -->
+    <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+    <!-- Scripts -->
+    <script>
+        document.getElementById('currentYear').textContent = new Date().getFullYear();
+
+        // Mobile Menu Toggler
+        const btn = document.getElementById('mobile-menu-btn');
+        const menu = document.getElementById('mobile-menu');
+        btn.addEventListener('click', () => menu.classList.toggle('hidden'));
+        menu.querySelectorAll('a').forEach(link => {
+            link.addEventListener('click', () => menu.classList.add('hidden'));
+        });
+
+        // Cart Count Management
+        let cartCount = 0;
+
+        function showCustomToast(message, type = 'success') {
+            const container = document.getElementById('toast-container');
+            const toast = document.createElement('div');
+            toast.className = `transform transition-all duration-300 translate-y-10 opacity-0 flex items-center w-full max-w-xs p-4 space-x-3 bg-slate-900 text-white rounded-xl shadow-2xl border border-slate-800 pointer-events-auto`;
+            
+            const iconHtml = type === 'success' 
+                ? '<div class="inline-flex items-center justify-center flex-shrink-0 w-8 h-8 text-emerald-400 bg-emerald-400/10 rounded-lg"><i class="fa-solid fa-check"></i></div>'
+                : '<div class="inline-flex items-center justify-center flex-shrink-0 w-8 h-8 text-indigo-400 bg-indigo-400/10 rounded-lg"><i class="fa-solid fa-cart-shopping"></i></div>';
+
+            toast.innerHTML = `
+                ${iconHtml}
+                <div class="ml-3 text-sm font-medium">${message}</div>
+                <button type="button" class="ml-auto -mx-1.5 -my-1.5 bg-transparent text-slate-500 hover:text-white rounded-lg p-1.5 inline-flex" onclick="this.parentElement.remove()">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            `;
+
+            container.appendChild(toast);
+            requestAnimationFrame(() => toast.classList.remove('translate-y-10', 'opacity-0'));
+
+            setTimeout(() => {
+                toast.classList.add('translate-y-10', 'opacity-0');
+                setTimeout(() => toast.parentElement && toast.remove(), 300);
+            }, 3500);
+        }
+
+        function addToCart(productName, price) {
+            cartCount++;
+            const badge = document.getElementById('cart-badge');
+            
+            if(badge) {
+                badge.textContent = cartCount;
+                badge.classList.add('scale-125');
+                setTimeout(() => badge.classList.remove('scale-125'), 200);
+            }
+            showCustomToast(`เพิ่ม "${productName}" (฿${price}) ลงตะกร้าแล้ว!`, 'success');
+        }
+    </script>
+</body>
+</html>
